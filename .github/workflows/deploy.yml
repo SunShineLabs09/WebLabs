@@ -28,15 +28,18 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
+        working-directory: LUMIVO
 
       - name: Build pricing package
         run: npm run build -w @lumivo/pricing
+        working-directory: LUMIVO
 
       - name: Build Storefront
         run: VITE_BASE_PATH=/WebLabs/ npm run build -w @lumivo/storefront
+        working-directory: LUMIVO
 
       - name: Add SPA fallback
-        run: cp apps/storefront/dist/index.html apps/storefront/dist/404.html
+        run: cp LUMIVO/apps/storefront/dist/index.html LUMIVO/apps/storefront/dist/404.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -44,7 +47,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/storefront/dist
+          path: LUMIVO/apps/storefront/dist
 
   deploy:
     environment:
