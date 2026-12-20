@@ -1,0 +1,240 @@
+.my-orders-page {
+  min-height: 100vh;
+  background: #f7f6f3;
+  color: #252525;
+}
+
+.my-orders-page .site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 6%;
+  background: #fff;
+  border-bottom: 1px solid #e8e5df;
+}
+
+.my-orders-page .brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #222;
+  text-decoration: none;
+}
+
+.my-orders-page .brand span {
+  font-size: 10px;
+  vertical-align: top;
+}
+
+.my-orders-page nav {
+  display: flex;
+  gap: 25px;
+}
+
+.my-orders-page nav a {
+  color: #444;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.my-orders-page nav a:hover {
+  color: #a17b45;
+}
+
+.my-orders-main {
+  width: min(1100px, 90%);
+  margin: 55px auto;
+}
+
+.my-orders-heading {
+  margin-bottom: 35px;
+}
+
+.my-orders-heading .eyebrow,
+.customer-order-top .eyebrow {
+  color: #a17b45;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.my-orders-heading h1 {
+  margin: 12px 0;
+  font-size: 38px;
+}
+
+.my-orders-heading p {
+  color: #777;
+}
+
+.orders-list {
+  display: grid;
+  gap: 20px;
+}
+
+.customer-order-card {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e9e5de;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.035);
+}
+
+.customer-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.customer-order-top h2 {
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+.order-date {
+  color: #888;
+  font-size: 13px;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f1eee8;
+  color: #80683f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-approved,
+.status-paid,
+.status-fulfilled {
+  background: #e5f5e9;
+  color: #26713d;
+}
+
+.status-rejected,
+.status-cancelled {
+  background: #fde9e9;
+  color: #b83232;
+}
+
+.status-pending {
+  background: #fff2d8;
+  color: #936315;
+}
+
+.customer-order-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.customer-order-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.customer-order-details span {
+  color: #888;
+  font-size: 13px;
+}
+
+.customer-order-details strong {
+  font-size: 16px;
+}
+
+.customer-order-actions {
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+}
+
+.customer-order-actions button,
+.orders-error button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #292929;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.customer-order-actions button:hover,
+.orders-error button:hover {
+  background: #a17b45;
+}
+
+.customer-order-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.invoice-pending {
+  color: #888;
+  font-size: 13px;
+}
+
+.orders-empty,
+.orders-error {
+  padding: 35px;
+  background: #fff;
+  border: 1px solid #e9e5de;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.orders-empty a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #98713e;
+  font-weight: 600;
+}
+
+.orders-error {
+  color: #b83232;
+}
+
+.orders-error button {
+  display: block;
+  margin: 15px auto 0;
+}
+
+@media (max-width: 650px) {
+  .my-orders-page .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .my-orders-page nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .my-orders-main {
+    margin: 35px auto;
+  }
+
+  .my-orders-heading h1 {
+    font-size: 30px;
+  }
+
+  .customer-order-card {
+    padding: 18px;
+  }
+
+  .customer-order-details {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .customer-order-top {
+    flex-direction: column;
+  }
+}

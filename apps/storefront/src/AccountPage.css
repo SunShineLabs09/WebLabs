@@ -1,0 +1,281 @@
+
+.lumivo-account-page {
+  min-height: 100vh;
+  padding: 36px 20px;
+  background: #f4f0e9;
+  color: #292720;
+  font-family: inherit;
+}
+
+.account-back-link {
+  display: inline-block;
+  color: #625c50;
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.account-card {
+  width: min(100%, 480px);
+  margin: 25px auto;
+  padding: 42px;
+  background: #fffefa;
+  border: 1px solid #e7dfd2;
+  box-shadow: 0 18px 55px rgba(50, 40, 25, 0.07);
+}
+
+.account-brand {
+  display: block;
+  margin-bottom: 48px;
+  color: #25231f;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.account-brand span {
+  font-size: 11px;
+  vertical-align: top;
+}
+
+.account-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #9b8054;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.account-card h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.account-description,
+.account-profile > p {
+  color: #81796c;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 30px 0;
+  border-bottom: 1px solid #e8e0d5;
+}
+
+.account-tabs button {
+  padding: 13px 5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #827b70;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.account-tabs button.active {
+  border-bottom-color: #a58a5d;
+  color: #302a20;
+  font-weight: 700;
+}
+
+.account-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-card form label {
+  margin-top: 12px;
+  color: #514a3e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-card form input {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #ded6c9;
+  border-radius: 2px;
+  outline: none;
+  background: #fff;
+  color: #292720;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.account-card form input:focus {
+  border-color: #a58a5d;
+  box-shadow: 0 0 0 2px rgba(165, 138, 93, 0.1);
+}
+
+.account-password-field {
+  position: relative;
+}
+
+.account-password-field input {
+  padding-right: 65px !important;
+}
+
+.account-password-field button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #987a4d;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.account-password-hint {
+  color: #8b8377;
+  font-size: 11px;
+}
+
+.account-primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 22px;
+  padding: 12px;
+  border: 0;
+  border-radius: 2px;
+  background: #292720;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.account-primary-button:hover {
+  background: #806b4c;
+}
+
+.account-primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.account-switch {
+  margin-top: 25px;
+  color: #81796c;
+  font-size: 12px;
+  text-align: center;
+}
+
+.account-switch button {
+  border: 0;
+  background: transparent;
+  color: #92754b;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.account-error,
+.account-success {
+  padding: 11px;
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.account-error {
+  background: #fff0ed;
+  color: #a53c2c;
+}
+
+.account-success {
+  background: #edf7ed;
+  color: #356b39;
+}
+
+.account-profile {
+  text-align: center;
+}
+
+.account-avatar {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9dfce;
+  color: #604b2d;
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+
+.account-profile-details {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.account-profile-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee7dc;
+}
+
+.account-profile-details span {
+  color: #918779;
+  font-size: 11px;
+}
+
+.account-profile-details strong {
+  overflow-wrap: anywhere;
+  color: #39352e;
+  font-size: 13px;
+}
+
+.account-logout-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #d9d0c2;
+  background: transparent;
+  color: #554c40;
+  cursor: pointer;
+}
+
+.account-footer {
+  margin-top: 38px;
+  color: #a49b8d;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 520px) {
+  .lumivo-account-page {
+    padding: 20px 12px;
+  }
+
+  .account-card {
+    padding: 30px 22px;
+  }
+
+  .account-card h1 {
+    font-size: 27px;
+  }
+}

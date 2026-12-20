@@ -1,0 +1,293 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         AdminRole @default(STAFF)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Customer {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  mobile       String?
+  passwordHash String
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  cart         CustomerCart?
+  orders       Order[]
+
+  @@index([mobile])
+  @@index([isActive])
+}
+
+model CustomerCart {
+  id         String            @id @default(cuid())
+  customerId String            @unique
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  customer   Customer          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  items      CustomerCartItem[]
+}
+
+model CustomerCartItem {
+  id            String      @id @default(cuid())
+  cartId        String
+  configuration Json
+  quantity      Int         @default(1)
+  roomName      String?
+  windowName    String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  cart          CustomerCart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  @@index([cartId])
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  isDemo    Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Product {
+  id             String      @id @default(cuid())
+  sku            String      @unique
+  slug           String      @unique
+  name           String
+  description    String
+  priceMinor     Int
+  compareAtMinor Int?
+  currency       String      @default("INR")
+  taxRateBps     Int         @default(0)
+  stock          Int         @default(0)
+  isActive       Boolean     @default(true)
+  isDemo         Boolean     @default(false)
+  categoryId     String
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  hsnCode        String?
+  orderItems     OrderItem[]
+  category       Category    @relation(fields: [categoryId], references: [id])
+
+  @@index([categoryId])
+  @@index([isActive])
+}
+
+model Coupon {
+  id               String     @id @default(cuid())
+  code             String     @unique
+  type             CouponType
+  value            Int
+  minSubtotalMinor Int        @default(0)
+  isActive         Boolean    @default(true)
+  isDemo           Boolean    @default(false)
+  startsAt         DateTime?
+  endsAt           DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+
+  customerId      String?
+  customer        Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  customerName    String?
+  email           String
+  mobile          String?
+  billingAddress  Json?
+  shippingAddress Json?
+  status          OrderStatus @default(PENDING)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  currency        String      @default("INR")
+  taxMode         String      @default("inclusive")
+  subtotalMinor   Int
+  discountMinor   Int         @default(0)
+  shippingMinor   Int         @default(0)
+  taxMinor        Int         @default(0)
+  totalMinor      Int
+  couponCode      String?
+
+  adminNote       String?
+  approvedAt      DateTime?
+  rejectedAt      DateTime?
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+  invoice         Invoice?
+  payments        PaymentSubmission[]
+
+  @@index([customerId])
+  @@index([email])
+  @@index([mobile])
+  @@index([status])
+}
+
+model OrderItem {
+  id             String   @id @default(cuid())
+  orderId        String
+  productId      String?
+  sku            String
+  name           String
+  configuration  Json?
+  unitPriceMinor Int
+  quantity       Int
+  taxRateBps     Int
+  lineTotalMinor Int
+
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product? @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model TaxSettings {
+  id                String   @id @default("default")
+  enabled           Boolean  @default(false)
+  sellerLegalName   String   @default("LUMIVO")
+  sellerTradeName   String   @default("LUMIVO")
+  sellerGstin       String?
+  sellerStateCode   String?
+  sellerStateName   String?
+  sellerAddress     String?
+  sellerEmail       String?
+  sellerPhone       String?
+  logoUrl           String?
+  signatureName     String?
+  signatureImageUrl String?
+  cgstRateBps       Int      @default(0)
+  sgstRateBps       Int      @default(0)
+  igstRateBps       Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model PaymentSettings {
+  id                  String   @id @default("default")
+
+  upiEnabled          Boolean  @default(false)
+  upiId               String?
+  upiPayeeName        String?
+  upiQrCodeUrl        String?
+
+  bankTransferEnabled Boolean  @default(false)
+  bankAccountName     String?
+  bankAccountNumber   String?
+  bankIfsc            String?
+  bankName            String?
+  bankBranch          String?
+
+  paymentInstructions String?
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model PaymentSubmission {
+  id                   String              @id @default(cuid())
+  orderId              String
+  method               PaymentMethod
+  amountMinor          Int
+  transactionReference String
+  proofUrl             String?
+  status               PaymentReviewStatus @default(PENDING)
+  adminNote            String?
+  submittedAt          DateTime            @default(now())
+  verifiedAt           DateTime?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  order                Order               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([status])
+}
+
+model Invoice {
+  id               String   @id @default(cuid())
+  invoiceNumber    String   @unique
+  orderId          String   @unique
+  issueDate        DateTime @default(now())
+  isTaxInvoice     Boolean  @default(false)
+  sellerSnapshot   Json
+  customerSnapshot Json
+  itemsSnapshot    Json
+  subtotalMinor    Int
+  discountMinor    Int      @default(0)
+  shippingMinor    Int      @default(0)
+  cgstMinor        Int      @default(0)
+  sgstMinor        Int      @default(0)
+  igstMinor        Int      @default(0)
+  totalTaxMinor    Int      @default(0)
+  totalMinor       Int
+  currency         String   @default("INR")
+  createdAt        DateTime @default(now())
+
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([issueDate])
+}
+
+enum AdminRole {
+  ADMIN
+  STAFF
+}
+
+enum CouponType {
+  PERCENT
+  FIXED
+}
+
+enum OrderStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PAID
+  FULFILLED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PENDING_VERIFICATION
+  PAID
+  REJECTED
+}
+
+enum PaymentMethod {
+  UPI
+  BANK_TRANSFER
+}
+
+enum PaymentReviewStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}

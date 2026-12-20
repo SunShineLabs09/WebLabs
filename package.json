@@ -1,0 +1,40 @@
+{
+  "name": "lumivo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LUMIVO monorepo: storefront, admin, API and shared pricing package",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "postinstall": "npm run build:pricing",
+    "setup:env": "node scripts/setup-env.mjs",
+
+    "dev": "npm run build:pricing && concurrently -k -n api,store,admin -c blue,green,magenta \"npm:dev:api\" \"npm:dev:storefront\" \"npm:dev:admin\"",
+    "dev:api": "npm run dev -w @lumivo/api",
+    "dev:storefront": "npm run dev -w @lumivo/storefront",
+    "dev:admin": "npm run dev -w @lumivo/admin",
+
+    "build": "npm run build:pricing && npm run build -w @lumivo/api -w @lumivo/storefront -w @lumivo/admin",
+    "build:pricing": "npm run build -w @lumivo/pricing",
+    "typecheck": "npm run build:pricing && npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @lumivo/pricing",
+
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:generate": "npm run db:generate -w @lumivo/api",
+    "db:migrate": "npm run db:migrate -w @lumivo/api",
+    "db:seed": "npm run db:seed -w @lumivo/api",
+    "db:reset": "npm run db:reset -w @lumivo/api",
+    "db:studio": "npm run db:studio -w @lumivo/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

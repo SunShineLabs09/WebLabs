@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  ADMIN
+  STAFF
+}
+
+enum CouponType {
+  PERCENT
+  FIXED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FULFILLED
+  CANCELLED
+  REFUNDED
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         AdminRole @default(STAFF)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  isDemo    Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Product {
+  id             String      @id @default(cuid())
+  sku            String      @unique
+  slug           String      @unique
+  name           String
+  description    String
+  priceMinor     Int
+  compareAtMinor Int?
+  currency       String      @default("INR")
+  taxRateBps     Int         @default(1800)
+  stock          Int         @default(0)
+  isActive       Boolean     @default(true)
+  isDemo         Boolean     @default(false)
+  categoryId     String
+  category       Category    @relation(fields: [categoryId], references: [id])
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  orderItems     OrderItem[]
+
+  @@index([categoryId])
+  @@index([isActive])
+}
+
+model Coupon {
+  id               String     @id @default(cuid())
+  code             String     @unique
+  type             CouponType
+  value            Int
+  minSubtotalMinor Int        @default(0)
+  isActive         Boolean    @default(true)
+  isDemo           Boolean    @default(false)
+  startsAt         DateTime?
+  endsAt           DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+}
+
+model Order {
+  id          String @id @default(cuid())
+  orderNumber String @unique
+
+  customerName String
+  email        String
+  mobile       String
+
+  billingAddress  Json?
+  shippingAddress Json?
+
+  status   OrderStatus @default(PENDING)
+  currency String      @default("INR")
+  taxMode  String      @default("inclusive")
+
+  subtotalMinor Int
+  discountMinor Int @default(0)
+  shippingMinor Int @default(0)
+  taxMinor      Int @default(0)
+  totalMinor    Int
+
+  couponCode String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  items   OrderItem[]
+  invoice Invoice?
+
+  @@index([email])
+  @@index([mobile])
+  @@index([status])
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  // Optional because custom blinds may not be catalogue products.
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id])
+
+  sku           String?
+  name          String
+  configuration Json?
+
+  unitPriceMinor Int
+  quantity       Int
+  taxRateBps     Int
+  lineTotalMinor Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model TaxSettings {
+  id                String   @id @default("default")
+  enabled           Boolean  @default(false)
+  sellerLegalName   String   @default("LUMIVO")
+  sellerTradeName   String   @default("LUMIVO")
+  sellerGstin       String?
+  sellerStateCode   String?
+  sellerStateName   String?
+  sellerAddress     String?
+  sellerEmail       String?
+  sellerPhone       String?
+  logoUrl           String?
+  signatureName     String?
+  signatureImageUrl String?
+  cgstRateBps       Int      @default(0)
+  sgstRateBps       Int      @default(0)
+  igstRateBps       Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Invoice {
+  id            String @id @default(cuid())
+  invoiceNumber String @unique
+
+  orderId String @unique
+  order   Order  @relation(fields: [orderId], references: [id])
+
+  // Saved invoice details so future settings changes
+  // do not alter invoices already issued.
+  sellerSnapshot   Json
+  customerSnapshot Json
+  itemsSnapshot    Json
+  taxSnapshot      Json
+
+  subtotalMinor Int
+  discountMinor Int    @default(0)
+  shippingMinor Int    @default(0)
+  taxMinor      Int    @default(0)
+  totalMinor    Int
+  currency      String @default("INR")
+
+  issuedAt  DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([issuedAt])
+}
