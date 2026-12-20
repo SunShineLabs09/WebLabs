@@ -12,6 +12,7 @@ import type {
   GuestOrderAddress,
   GuestOrderResponse,
 } from './api';
+import { sitePath } from './paths';
 
 type CartPageProps = {
   cart: CartItem[];
@@ -263,13 +264,13 @@ const result = getCustomerToken()
       </div>
 
       <header className="site-header">
-        <a className="brand" href="/">
+        <a className="brand" href={sitePath()}>
           LUMIVO<span>®</span>
         </a>
 
         <nav aria-label="Main navigation">
-          <a href="/">Continue shopping</a>
-          <a href="/#configure">Design your shade</a>
+          <a href={sitePath()}>Continue shopping</a>
+          <a href={`${sitePath()}#configure`}>Design your shade</a>
         </nav>
 
         <div className="header-actions">
@@ -279,7 +280,7 @@ const result = getCustomerToken()
 
       <main className="cart-page-main">
         <div className="breadcrumb">
-          <a href="/">Home</a>
+              <a href={sitePath()}>Home</a>
           <span>/</span>
           Shopping cart
         </div>
@@ -328,7 +329,7 @@ const result = getCustomerToken()
                 pricing, delivery and applicable taxes separately.
               </p>
 
-              <a className="cart-continue-button" href="/">
+              <a className="cart-continue-button" href={sitePath()}>
                 Continue shopping →
               </a>
             </div>
@@ -363,7 +364,7 @@ const result = getCustomerToken()
 
                   <a
                     className="cart-continue-button"
-                    href="/#configure"
+                    href={`${sitePath()}#configure`}
                   >
                     Design your shade →
                   </a>
@@ -496,7 +497,7 @@ const result = getCustomerToken()
                       );
                     })}
 
-                    <a className="cart-back-link" href="/">
+                    <a className="cart-back-link" href={sitePath()}>
                       ← Continue shopping
                     </a>
                   </div>
@@ -704,7 +705,7 @@ const result = getCustomerToken()
       </main>
 
       <footer>
-        <a className="brand" href="/">
+        <a className="brand" href={sitePath()}>
           LUMIVO<span>®</span>
         </a>
 

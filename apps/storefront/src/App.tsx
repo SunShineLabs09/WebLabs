@@ -13,6 +13,7 @@ import {
 } from './api';
 
 import CartPage from './CartPage';
+import { currentRoutePath, sitePath } from './paths';
 
 const money = (minor: number, currency = 'INR') =>
   new Intl.NumberFormat('en-IN', {
@@ -466,15 +467,15 @@ export function App() {
         ? 'FABRIC DETAIL'
         : 'LIGHT CONTROL';
         // Customer My Orders route
-if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
+if (currentRoutePath() === '/my-orders') {
   return <MyOrdersPage />;
 }
   // Customer account route
-  if (window.location.pathname.replace(/\/+$/, '') === '/account') {
+  if (currentRoutePath() === '/account') {
     return <AccountPage onAuthenticated={() => { void syncCustomerCart(); }} />;
   }
   // Separate cart route
-  if (window.location.pathname.replace(/\/+$/, '') === '/cart') {
+  if (currentRoutePath() === '/cart') {
     return (
       <CartPage
         cart={cart}
@@ -494,11 +495,18 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
 </div>
 
 <header className="site-header lumivo-header">
-  <a className="brand lumivo-brand" href="/" aria-label="LUMIVO home">
+  <a className="brand lumivo-brand" href={sitePath()} aria-label="LUMIVO home">
     LUMIVO<span>®</span>
   </a>
 
-  <nav className="lumivo-main-nav" aria-label="Main navigation">
+  <nav className="lumivo-main-nav demo-main-nav" aria-label="Main navigation">
+    <a href="#room-planner">Room planner</a>
+    <a href="#configure">Configure a shade</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#footer">Support</a>
+  </nav>
+
+  <nav className="lumivo-main-nav nav-legacy" aria-hidden="true">
     <a href="#shades">New Arrivals</a>
 
     <div className="nav-dropdown">
@@ -625,21 +633,21 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
 
   
 <div className="lumivo-header-actions">
-  <a href="#shades" aria-label="Search products" className="header-icon-link">
+  <a href="#configure" aria-label="Configure a shade" className="header-icon-link">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="10.8" cy="10.8" r="6.8" />
       <path d="m16 16 5 5" />
     </svg>
   </a>
 
-  <a href="/account" aria-label="Customer account" className="header-icon-link">
+  <a href={sitePath('/account')} aria-label="Customer account" className="header-icon-link">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="7.5" r="4" />
       <path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7" />
     </svg>
   </a>
 
-  <a href="/my-orders" aria-label="My Orders" title="My Orders" className="header-icon-link">
+  <a href={sitePath('/my-orders')} aria-label="My Orders" title="My Orders" className="header-icon-link">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M6 3h12v18H6z" />
       <path d="M9 8h6M9 12h6M9 16h4" />
@@ -647,7 +655,7 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
   </a>
 
   <a
-    href="/cart"
+    href={sitePath('/cart')}
     aria-label={`Shopping cart, ${cartCount} items`}
     className="header-icon-link"
   >
@@ -669,6 +677,7 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
 
         <section
           className="room-planner"
+          id="room-planner"
           aria-labelledby="room-planner-title"
         >
           <div className="room-planner-heading">
@@ -684,6 +693,10 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
               <p>
                 Create rooms and save a separate made-to-measure
                 configuration for each window.
+              </p>
+              <p className="planner-sequence">
+                <b>Start here:</b> add a room, configure a window, then save it
+                before adding one or more windows to your cart.
               </p>
             </div>
 
@@ -871,6 +884,36 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
               {roomMessage}
             </p>
           )}
+        </section>
+
+        <section className="how-it-works" id="how-it-works" aria-labelledby="how-it-works-title">
+          <div className="how-it-works-intro">
+            <span className="eyebrow">A SIMPLE LUMIVO REQUEST</span>
+            <h2 id="how-it-works-title">From first measurement to a considered quote.</h2>
+            <p>
+              Create a clear window plan at your own pace. Your request is
+              reviewed by the LUMIVO team before any final price or payment is
+              confirmed.
+            </p>
+          </div>
+
+          <div className="how-it-works-steps">
+            <article>
+              <span>01</span>
+              <h3>Configure</h3>
+              <p>Choose the fabric, dimensions, mounting and operation for each window.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Save your room</h3>
+              <p>Name the window and keep your project together as you plan one room or many.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Request a review</h3>
+              <p>Add your saved windows to cart and submit a provisional request for final confirmation.</p>
+            </article>
+          </div>
         </section>
 
         <section className="product-layout" id="shades">
@@ -1352,6 +1395,10 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
                 </div>
 
                 <small>{quote.note}</small>
+                <div className="estimate-next-step">
+                  <b>Next step</b>
+                  <span>Name this window below, save it to your room, then add it to cart when your project is ready.</span>
+                </div>
               </div>
             )}
 
@@ -1410,6 +1457,15 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
               </p>
             )}
 
+            <div className="flow-callout">
+              <span className="flow-callout-label">YOUR NEXT ACTION</span>
+              <p>
+                {quote
+                  ? 'Save this priced window to your room, or add it directly to cart to begin your request.'
+                  : 'Calculate a price first. You can then save this window to your room or add it directly to cart.'}
+              </p>
+            </div>
+
             <p className="secure-note">
               ♡ Made-to-measure quality · Friendly support ·
               Payment selection preview
@@ -1433,12 +1489,12 @@ if (window.location.pathname.replace(/\/+$/, '') === '/my-orders') {
             and shape a shade that feels like it belongs in your home.
           </p>
 
-          <a href="#configure">CREATE YOUR SHADE ↗</a>
+          <a href="#how-it-works">SEE HOW IT WORKS ↗</a>
         </section>
       </main>
 
       <footer id="footer">
-        <a className="brand" href="/">
+        <a className="brand" href={sitePath()}>
           LUMIVO<span>®</span>
         </a>
         <span>Light Your Space. Define Your Style.</span>

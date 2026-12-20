@@ -8,6 +8,7 @@ import {
 import type { CustomerOrder } from './api';
 
 import './MyOrdersPage.css';
+import { sitePath } from './paths';
 
 const money = (minor: number, currency = 'INR') =>
   new Intl.NumberFormat('en-IN', {
@@ -51,7 +52,7 @@ export default function MyOrdersPage() {
 
   useEffect(() => {
     if (!getCustomerToken()) {
-      window.location.href = '/account';
+      window.location.href = sitePath('/account');
       return;
     }
 
@@ -86,14 +87,14 @@ export default function MyOrdersPage() {
   return (
     <div className="site-shell my-orders-page">
       <header className="site-header">
-        <a className="brand" href="/">
+        <a className="brand" href={sitePath()}>
           LUMIVO<span>®</span>
         </a>
 
         <nav aria-label="Main navigation">
-          <a href="/">Continue shopping</a>
-          <a href="/cart">Cart</a>
-          <a href="/account">Account</a>
+          <a href={sitePath()}>Continue shopping</a>
+          <a href={sitePath('/cart')}>Cart</a>
+          <a href={sitePath('/account')}>Account</a>
         </nav>
       </header>
 
@@ -119,7 +120,7 @@ export default function MyOrdersPage() {
           <div className="orders-empty">
             <h2>No orders yet</h2>
             <p>Your submitted orders will appear here.</p>
-            <a href="/#configure">Design your shades</a>
+            <a href={`${sitePath()}#configure`}>Design your shades</a>
           </div>
         )}
 

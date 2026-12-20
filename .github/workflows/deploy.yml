@@ -27,10 +27,19 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
+
+      - name: Build pricing package
+        run: npm run build -w @lumivo/pricing
 
       - name: Build Storefront
-        run: npm run build --workspace=apps/storefront -- --base=/WebLabs/
+        run: VITE_BASE_PATH=/WebLabs/ npm run build -w @lumivo/storefront
+
+      - name: Add SPA fallback
+        run: cp apps/storefront/dist/index.html apps/storefront/dist/404.html
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

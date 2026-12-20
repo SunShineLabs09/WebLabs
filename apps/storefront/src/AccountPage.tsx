@@ -11,6 +11,7 @@ import {
   type Customer,
 } from './api';
 import './AccountPage.css';
+import { sitePath } from './paths';
 
 type AccountPageProps = {
   onAuthenticated?: () => void;
@@ -186,12 +187,12 @@ export default function AccountPage({
 
   return (
     <main className="lumivo-account-page">
-      <a className="account-back-link" href="/">
+      <a className="account-back-link" href={sitePath()}>
         ← Back to shopping
       </a>
 
       <section className="account-card">
-        <a className="account-brand" href="/">
+        <a className="account-brand" href={sitePath()}>
           LUMIVO<span>®</span>
         </a>
 
@@ -228,7 +229,7 @@ export default function AccountPage({
               </p>
             )}
 
-            <a className="account-primary-button" href="/cart">
+            <a className="account-primary-button" href={sitePath('/cart')}>
               View my shopping cart
             </a>
 
